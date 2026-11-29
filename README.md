@@ -23,6 +23,7 @@ brew install wolfe-jam/faf/faf-cli
 | `wjttc` | Championship-grade test certification for MCP servers | `brew install wolfe-jam/faf/wjttc` |
 | `faf-taf-git` | Git-native test receipt printer (.taf) | `brew install wolfe-jam/faf/faf-taf-git` |
 | `rust-faf-mcp` | Rust MCP server for FAF — 11 tools, pre-built binary | `brew install wolfe-jam/faf/rust-faf-mcp` |
+| `bun-sticky` | Zig-native .faf context CLI — tiny native binary, sub-ms (installs `faf`) | `brew install wolfe-jam/faf/bun-sticky` |
 
 ## One-liner (no tap needed)
 
