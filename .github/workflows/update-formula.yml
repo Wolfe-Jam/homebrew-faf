@@ -29,13 +29,17 @@ on:
         required: false
         type: string
 
+# The formulas live in this repo, so the run's own token can commit them: no
+# personal token needed. Source repos start this workflow with a short-lived
+# token from the wolfe-jam-homebrew GitHub App (Actions: write on the taps only).
+permissions:
+  contents: write
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
 
       - name: Update npm formula
         if: inputs.npm_package != ''
