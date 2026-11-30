@@ -1,0 +1,79 @@
+name: Test formulas
+on:
+  # Every pull request that changes a formula: install it and run its test.
+  pull_request:
+    paths: ["Formula/**"]
+  # By hand: one formula, or all of them ("all").
+  workflow_dispatch:
+    inputs:
+      formulas:
+        description: "Formula names, space-separated, or all"
+        required: true
+        default: "all"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS on Apple silicon (what most users run) and Linux x86_64.
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_UPGRADE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_ENV_HINTS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Put Homebrew on PATH (Linux)
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+
+      - name: Use this checkout as the tap
+        run: |
+          TAP="$(brew --repository)/Library/Taps/${TAP_USER}/${TAP_REPO}"
+          mkdir -p "$(dirname "$TAP")"
+          rm -rf "$TAP"
+          cp -R "$GITHUB_WORKSPACE" "$TAP"
+        env:
+          TAP_USER: wolfe-jam
+          TAP_REPO: ${{ github.event.repository.name }}
+
+      - name: Choose formulas
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            LIST=$(git diff --name-only --diff-filter=AM "origin/${BASE}...HEAD" -- 'Formula/*.rb' | sed -e 's|^Formula/||' -e 's/\.rb$//' | tr '\n' ' ')
+          elif [ "$INPUT" = "all" ]; then
+            LIST=""
+            for p in Formula/*.rb; do n="${p#Formula/}"; LIST="$LIST ${n%.rb}"; done
+          else
+            LIST="$INPUT"
+          fi
+          echo "FORMULAS=$LIST" >> "$GITHUB_ENV"
+          echo "Formulas: ${LIST:-none}"
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+          INPUT: ${{ inputs.formulas }}
+
+      - name: Install and test
+        run: |
+          TAP="wolfe-jam/${REPO#homebrew-}"
+          [ -z "$FORMULAS" ] && { echo "No formula changed."; exit 0; }
+          for f in $FORMULAS; do
+            echo "::group::$TAP/$f"
+            brew install --formula "$TAP/$f"
+            brew test "$TAP/$f"
+            brew uninstall --formula "$f"
+            echo "::endgroup::"
+          done
+        env:
+          REPO: ${{ github.event.repository.name }}
