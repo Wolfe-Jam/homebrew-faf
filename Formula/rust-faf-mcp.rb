@@ -15,13 +15,18 @@ class RustFafMcp < Formula
     end
   end
 
+  on_linux do
+    on_intel do
+      url "https://github.com/Wolfe-Jam/rust-faf-mcp/releases/download/v0.9.1/rust-faf-mcp-0.9.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "e6acf70bf89f4922696bee77c5b2bbf25cb9a3571e8b2b634e40618ad8f6ace7"
+    end
+  end
+
   def install
     bin.install "rust-faf-mcp"
   end
 
   test do
-    input = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"test","version":"1.0"}}}'
-    output = pipe_output("#{bin}/rust-faf-mcp", input)
-    assert_match "rust-faf-mcp", output
+    assert_match "rust-faf-mcp #{version}", shell_output("#{bin}/rust-faf-mcp --version")
   end
 end

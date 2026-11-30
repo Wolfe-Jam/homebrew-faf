@@ -13,6 +13,6 @@ class TafGit < Formula
   end
 
   test do
-    assert_match "faf-taf-git", shell_output("#{bin}/faf-taf-git --version")
+    assert_match version.to_s, shell_output("#{bin}/faf-taf-git --version")
   end
 end

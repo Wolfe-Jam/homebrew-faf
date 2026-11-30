@@ -15,6 +15,13 @@ class RustFafCli < Formula
     end
   end
 
+  on_linux do
+    on_intel do
+      url "https://github.com/Wolfe-Jam/rust-faf-cli/releases/download/v1.2.0/faf-1.2.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "e8a24aaad08192e7d0f71be556bf49dd6ba44ec22cb04c676f2b8c75422d3de8"
+    end
+  end
+
   def install
     bin.install "faf"
   end
