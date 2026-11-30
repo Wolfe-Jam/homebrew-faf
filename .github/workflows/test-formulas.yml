@@ -68,12 +68,21 @@ jobs:
         run: |
           TAP="wolfe-jam/${REPO#homebrew-}"
           [ -z "$FORMULAS" ] && { echo "No formula changed."; exit 0; }
+          # Test every formula, then fail once with the list (one broken
+          # formula must not hide the next).
+          FAILED=""
           for f in $FORMULAS; do
             echo "::group::$TAP/$f"
-            brew install --formula "$TAP/$f"
-            brew test "$TAP/$f"
-            brew uninstall --formula "$f"
+            if brew install --formula "$TAP/$f" && brew test "$TAP/$f"; then
+              echo "PASS $f"
+            else
+              echo "::error::$TAP/$f failed to install or test"
+              FAILED="$FAILED $f"
+            fi
+            brew uninstall --formula "$f" 2>/dev/null || true
             echo "::endgroup::"
           done
+          if [ -n "$FAILED" ]; then echo "Failed:$FAILED"; exit 1; fi
+          echo "All passed: $FORMULAS"
         env:
           REPO: ${{ github.event.repository.name }}
