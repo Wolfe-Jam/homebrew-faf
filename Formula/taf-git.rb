@@ -8,11 +8,11 @@ class TafGit < Formula
   depends_on "node"
 
   def install
-    system "npm", "install", *Language::Node.std_npm_args(libexec)
+    system "npm", "install", *std_npm_args
     bin.install_symlink Dir["#{libexec}/bin/*"]
   end
 
   test do
-    assert_match "faf-taf-git", shell_output("#{bin}/faf-taf-git --version")
+    assert_match version.to_s, shell_output("#{bin}/faf-taf-git --version")
   end
 end
