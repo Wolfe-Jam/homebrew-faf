@@ -1,8 +1,8 @@
 class ClaudeFafMcp < Formula
   desc "MCP server for Claude — 14 Core FAF tools, IANA-registered .faf format"
   homepage "https://faf.one"
-  url "https://registry.npmjs.org/claude-faf-mcp/-/claude-faf-mcp-7.2.2.tgz"
-  sha256 "3b954372b77f07f80103562ed250079893e9aa5190cf470e7379e59e65275d4a"
+  url "https://registry.npmjs.org/claude-faf-mcp/-/claude-faf-mcp-7.3.1.tgz"
+  sha256 "6f633caf1c7247859c2848faebba43b1e91554bb416eb8e947164b5d5a796ebd"
   license "MIT"
 
   depends_on "node"
