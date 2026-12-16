@@ -1,8 +1,8 @@
 class FafMcp < Formula
   desc ".FAF Context: project context for Cursor, VS Code, Windsurf and Cline"
   homepage "https://faf.one"
-  url "https://registry.npmjs.org/faf-mcp/-/faf-mcp-4.3.0.tgz"
-  sha256 "3487ebcd8a3de95a81d75fd614c2bdb28fbff437962429edf7b26098ddb00733"
+  url "https://registry.npmjs.org/faf-mcp/-/faf-mcp-4.4.0.tgz"
+  sha256 "e08be7e2e20526abf2525ad1d72e04ddf38914e37622faeecd1cd55120a30c97"
   license "MIT"
 
   depends_on "node"
