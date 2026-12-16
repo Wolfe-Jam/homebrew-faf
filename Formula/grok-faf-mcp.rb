@@ -1,8 +1,8 @@
 class GrokFafMcp < Formula
   desc "Grok FAF — MCP server for xAI Grok (.faf project context)"
   homepage "https://faf.one/grok"
-  url "https://registry.npmjs.org/grok-faf-mcp/-/grok-faf-mcp-2.2.4.tgz"
-  sha256 "a44db00984f07186f248ba02127bc2b87897db03e6ec65bdbba81df80546f17c"
+  url "https://registry.npmjs.org/grok-faf-mcp/-/grok-faf-mcp-2.3.0.tgz"
+  sha256 "c9a43036186a408264a5b007e6dffb34596dc7a5ae8f2ac1037c09dee690ab37"
   license "MIT"
 
   depends_on "node"
