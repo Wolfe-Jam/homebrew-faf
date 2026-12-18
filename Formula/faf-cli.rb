@@ -1,8 +1,8 @@
 class FafCli < Formula
   desc "CLI for .faf (Foundational AI-Context Format) — init, score, bi-sync, export"
   homepage "https://faf.one"
-  url "https://registry.npmjs.org/faf-cli/-/faf-cli-8.17.1.tgz"
-  sha256 "a9af716af217848733448867293ef742b78740cecc45f348a8e7fff87d85c83f"
+  url "https://registry.npmjs.org/faf-cli/-/faf-cli-8.18.0.tgz"
+  sha256 "bfe78d00ab621682ebb9739e7b29d6f713a9552211a9fe0bf48912f3f17b5d2f"
   license "MIT"
 
   depends_on "node@22"
